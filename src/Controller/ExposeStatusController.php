@@ -44,7 +44,7 @@ class ExposeStatusController extends ControllerBase {
    *   Allowed or denied.
    */
   public function access(string $token) {
-    if ($token && $this->exposeStatusService()->token() == $token) {
+    if ($token && hash_equals($this->exposeStatusService()->token(), $token)) {
       return $this->accessAllowed();
     }
     return $this->accessForbidden();
