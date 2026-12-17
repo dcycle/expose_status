@@ -22,8 +22,6 @@ class PrepUpdates extends ExposeStatusPluginBase {
    */
   public function prepare() {
     // @phpstan-ignore-next-line
-    echo \Drupal::VERSION;
-    // @phpstan-ignore-next-line
     if (\Drupal::moduleHandler()->loadInclude('update', 'inc', 'update.compare')) {
       echo TRUE;
     }
@@ -33,6 +31,7 @@ class PrepUpdates extends ExposeStatusPluginBase {
       // @phpstan-ignore-next-line
       \Drupal::service(UpdateManagerInterface::class)->getAvailable(TRUE);
     }
+
   }
 
 }
