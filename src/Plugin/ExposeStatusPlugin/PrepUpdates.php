@@ -2,10 +2,8 @@
 
 namespace Drupal\expose_status\Plugin\ExposeStatusPlugin;
 
-use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
+use Drupal\update\UpdateManagerInterface;
 use Drupal\expose_status\ExposeStatusPluginBase;
-use Drupal\update\UpdateManager;
-use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Prepares the system by making sure update info is up-to-date.
@@ -18,61 +16,19 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  *   },
  * )
  */
-class PrepUpdates extends ExposeStatusPluginBase implements ContainerFactoryPluginInterface {
-
-  /**
-   * The update manager service.
-   *
-   * @var \Drupal\update\UpdateManager
-   */
-  protected UpdateManager $updateManager;
-
-  /**
-   * Constructs a PrepUpdates plugin.
-   *
-   * @param array $configuration
-   *   Plugin configuration.
-   * @param string $plugin_id
-   *   The plugin ID.
-   * @param mixed $plugin_definition
-   *   The plugin definition.
-   * @param \Drupal\update\UpdateManager $update_manager
-   *   The update manager service.
-   */
-  public function __construct(
-    array $configuration,
-    $plugin_id,
-    $plugin_definition,
-    UpdateManager $update_manager,
-  ) {
-    parent::__construct($configuration, $plugin_id, $plugin_definition);
-    $this->updateManager = $update_manager;
-  }
-
-  /**
-   * {@inheritdoc}
-   */
-  public static function create(
-    ContainerInterface $container,
-    array $configuration,
-    $plugin_id,
-    $plugin_definition,
-  ): static {
-    return new self(
-      $configuration,
-      $plugin_id,
-      $plugin_definition,
-      $container->get('update.manager')
-    );
-  }
+class PrepUpdates extends ExposeStatusPluginBase {
 
   /**
    * {@inheritdoc}
    */
   public function prepare() {
-    // Refresh update information so newly installed or updated modules
-    // are reflected immediately.
-    $this->updateManager->getAvailable(TRUE);
+    if (function_exists('update_get_available')) {
+      /** @var \Drupal\update\UpdateManagerInterface $update_manager */
+      $update_manager = \Drupal::service(UpdateManagerInterface::class);
+      // This makes the update info up-to-date so that if you update a module,
+      // that fact will be reflected immediately.
+      $update_manager->getAvailable(TRUE);
+    }
   }
 
 }
