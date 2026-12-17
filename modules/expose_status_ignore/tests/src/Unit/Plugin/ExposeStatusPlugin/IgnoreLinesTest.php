@@ -40,14 +40,23 @@ class IgnoreLinesTest extends TestCase {
       ->getMock();
 
     $output = $result;
-
-    $request = Request::create(
-      '/',
-      'GET',
-      ['ignore' => $get]
-    );
-
-    $object->alterResult($request, $output);
+    // @codingStandardsIgnoreStart
+    $object->alterResult(new class($get) extends Request {
+      public function __construct($get) {
+        $this->query = new class($get) {
+          public function __construct($get) {
+            $this->get = $get;
+          }
+          public function get($x) : string {
+            if ($x == 'ignore') {
+              return $this->get;
+            }
+            return '';
+          }
+        };
+      }
+    }, $output);
+    // @codingStandardsIgnoreEnd
 
     if ($output != $expected) {
       print_r([
