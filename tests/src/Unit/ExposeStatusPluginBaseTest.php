@@ -19,7 +19,7 @@ class ExposeStatusPluginBaseTest extends TestCase {
    */
   public function testSmoke() {
     $object = $this->getMockBuilder(ExposeStatusPluginBase::class)
-      // no methods are mocked; otherwise list the methods here.
+      // [] no methods are mocked; otherwise list the methods here.
       ->onlyMethods([])
       ->disableOriginalConstructor()
       ->getMock();
