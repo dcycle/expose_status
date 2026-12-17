@@ -11,9 +11,9 @@ use Drupal\Component\Plugin\Attribute\Plugin;
 class ExposeStatusPluginAttribute extends Plugin {
 
   /**
-   * A brief, human-readable description of the modifier.
+   * A brief, human-readable description of the plugin.
    *
-   * @var \Drupal\Core\Annotation\Translation|string
+   * @var string|\Drupal\Core\StringTranslation\TranslatableMarkup
    */
   public $description;
 
@@ -25,24 +25,35 @@ class ExposeStatusPluginAttribute extends Plugin {
   public $examples;
 
   /**
-   * How this modifier should be ordered.
+   * How this plugin should be ordered.
    *
    * @var float
    */
   public $weight;
 
   /**
-   * Constructs an Expose Status Plugin attribute.
+   * Constructs an EntityInheritPlugin attribute.
    *
-   * @param array $values
-   *   The plugin definition values.
+   * @param string $id
+   *   The plugin ID.
+   * @param string|\Drupal\Core\StringTranslation\TranslatableMarkup|null $description
+   *   A brief description of the plugin.
+   * @param array $examples
+   *   Examples of how to use the plugin.
+   * @param float $weight
+   *   The plugin weight.
    */
-  public function __construct(array $values) {
-    parent::__construct($values);
+  public function __construct(
+    string $id,
+    $description = NULL,
+    array $examples = [],
+    float $weight = 0,
+  ) {
+    parent::__construct($id);
 
-    $this->description = $values['description'] ?? '';
-    $this->examples = $values['examples'] ?? [];
-    $this->weight = $values['weight'] ?? 0;
+    $this->description = $description;
+    $this->examples = $examples;
+    $this->weight = $weight;
   }
 
 }
