@@ -6,6 +6,7 @@ use Drupal\Core\Cache\CacheBackendInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Plugin\DefaultPluginManager;
 use Drupal\expose_status\Annotation\ExposeStatusPluginAnnotation;
+use Drupal\expose_status\Attribute\ExposeStatusPluginAttribute;
 
 /**
  * A plugin manager for ExposeStatusPlugin plugins.
