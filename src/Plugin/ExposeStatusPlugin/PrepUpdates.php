@@ -42,7 +42,7 @@ class PrepUpdates extends ExposeStatusPluginBase implements ContainerFactoryPlug
   /**
    * {@inheritdoc}
    */
-  public function create(
+  public static function create(
     ContainerInterface $container,
     array $configuration,
     $plugin_id,
