@@ -2,8 +2,10 @@
 
 namespace Drupal\Tests\expose_status_ignore\Unit\Plugin\ExposeStatusPlugin;
 
-use Drupal\expose_status_ignore\Plugin\ExposeStatusPlugin\IgnoreLines;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\expose_status_ignore\Plugin\ExposeStatusPlugin\IgnoreLines;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
@@ -11,6 +13,7 @@ use Symfony\Component\HttpFoundation\Request;
  *
  * @group expose_status
  */
+#[Group('expose_status')]
 class IgnoreLinesTest extends TestCase {
 
   /**
@@ -28,10 +31,11 @@ class IgnoreLinesTest extends TestCase {
    * @cover ::alterResult
    * @dataProvider providerAlterResult
    */
+  #[DataProvider('providerAlterResult')]
   public function testAlterResult(string $message, array $result, string $get, array $expected) {
     $object = $this->getMockBuilder(IgnoreLines::class)
-      // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods(NULL)
+      // [] no methods are mocked; otherwise list the methods here.
+      ->onlyMethods([])
       ->disableOriginalConstructor()
       ->getMock();
 
@@ -67,7 +71,7 @@ class IgnoreLinesTest extends TestCase {
   /**
    * Provider for testAlterResult().
    */
-  public function providerAlterResult() {
+  public static function providerAlterResult() {
     return [
       [
         'message' => 'basic case, no altering',

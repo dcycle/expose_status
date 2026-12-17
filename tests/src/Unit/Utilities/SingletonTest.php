@@ -2,8 +2,9 @@
 
 namespace Drupal\Tests\expose_status\Unit\Utilities;
 
-use Drupal\expose_status\Utilities\Singleton;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\expose_status\Utilities\Singleton;
 
 // @codingStandardsIgnoreStart
 class DummySingletonObject {
@@ -17,6 +18,7 @@ class DummySingletonObject {
  *
  * @group expose_status
  */
+#[Group('expose_status')]
 class SingletonTest extends TestCase {
 
   /**
