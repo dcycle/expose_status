@@ -12,7 +12,7 @@
  * See also https://blog.dcycle.com/unit
  */
 
-spl_autoload_register(function ($class) {
+spl_autoload_register(function ($class): void {
   $custom_code = [
     'expose_status' => '.',
     'expose_status_ignore' => 'modules/expose_status_ignore',
