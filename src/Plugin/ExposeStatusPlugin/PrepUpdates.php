@@ -60,13 +60,7 @@ class PrepUpdates extends ExposeStatusPluginBase implements ContainerFactoryPlug
    * {@inheritdoc}
    */
   public function prepare() {
-    // Refresh update information.
-    if (function_exists('update_get_available')) {
-      update_get_available(TRUE);
-    }
-    else {
-      $this->updateManager->getAvailable(TRUE);
-    }
+    $this->updateManager->getAvailable(TRUE);
   }
 
 }
