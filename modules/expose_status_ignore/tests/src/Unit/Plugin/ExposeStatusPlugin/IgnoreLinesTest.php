@@ -40,12 +40,17 @@ class IgnoreLinesTest extends TestCase {
       ->getMock();
 
     $output = $result;
-    $request = new Request(['ignore' => $get]);
 
-    var_dump(get_class($request));
-    var_dump(isset($request->query));
+    $request = new Request();
 
-    echo $request->query->get('ignore');
+    $reflection = new \ReflectionClass(Request::class);
+    $property = $reflection->getProperty('query');
+    $property->setValue(
+      $request,
+      new \Symfony\Component\HttpFoundation\InputBag([
+        'ignore' => $get,
+      ])
+    );
 
     $object->alterResult($request, $output);
 
