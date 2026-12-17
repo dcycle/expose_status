@@ -2,14 +2,14 @@
 
 namespace Drupal\Tests\expose_status_ignore\Unit\Plugin\ExposeStatusPlugin;
 
+use Drupal\expose_status_ignore\Plugin\ExposeStatusPlugin\IgnoreLines;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
-use Drupal\expose_status_ignore\Plugin\ExposeStatusPlugin\IgnoreLines;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
- * Test IgnoreLines.
+ * Tests the IgnoreLines plugin.
  *
  * @group expose_status
  */
@@ -17,136 +17,136 @@ use Symfony\Component\HttpFoundation\Request;
 class IgnoreLinesTest extends TestCase {
 
   /**
-   * Test for alterResult().
-   *
-   * @param string $message
-   *   The test message.
-   * @param array $result
-   *   The mock value of result to be altered.
-   * @param string $get
-   *   The mock value of the "ignore" $_GET parameter.
-   * @param array $expected
-   *   The expected altered version of $result.
-   *
-   * @cover ::alterResult
-   * @dataProvider providerAlterResult
+   * Tests alterResult().
    */
   #[DataProvider('providerAlterResult')]
-  public function testAlterResult(string $message, array $result, string $get, array $expected) {
+  public function testAlterResult(
+    string $message,
+    array $result,
+    string $ignore,
+    string $ignore_negate,
+    array $expected
+  ): void {
     $object = $this->getMockBuilder(IgnoreLines::class)
-      // [] no methods are mocked; otherwise list the methods here.
       ->onlyMethods([])
       ->disableOriginalConstructor()
       ->getMock();
 
-    $output = $result;
-    // @codingStandardsIgnoreStart
-    $object->alterResult(new class($get) extends Request {
-      public function __construct($get) {
-        $this->query = new class($get) {
-          public function __construct($get) {
-            $this->get = $get;
-          }
-          public function get($x) : string {
-            if ($x == 'ignore') {
-              return $this->get;
-            }
-            return '';
-          }
-        };
+    // Mock the query parameter bag.
+    $query = new class($ignore, $ignore_negate) {
+      private array $parameters;
+
+      public function __construct(string $ignore, string $ignore_negate) {
+        $this->parameters = [
+          'ignore' => $ignore,
+          'ignore_negate' => $ignore_negate,
+        ];
       }
-    }, $output);
-    // @codingStandardsIgnoreEnd
 
-    if ($output != $expected) {
-      print_r([
-        'output' => $output,
-        'expected' => $expected,
-      ]);
-    }
+      public function get(string $key, $default = NULL) {
+        return $this->parameters[$key] ?? $default;
+      }
+    };
 
-    $this->assertTrue($output == $expected, $message);
+    // Create a Request with an explicitly declared query property.
+    $request = new class($query) extends Request {
+      public $query;
+
+      public function __construct($query) {
+        $this->query = $query;
+      }
+    };
+
+    $output = $result;
+
+    $object->alterResult($request, $output);
+
+    $this->assertSame($expected, $output, $message);
   }
 
   /**
-   * Provider for testAlterResult().
+   * Provides test cases.
    */
-  public static function providerAlterResult() {
+  public static function providerAlterResult(): array {
+    $result = [
+      'raw' => [
+        'hello' => 'whatever',
+        'world' => 'whatever',
+      ],
+    ];
+
     return [
-      [
-        'message' => 'basic case, no altering',
-        'result' => [
-          'raw' => [
-            'hello' => 'whatever',
-            'world' => 'whatever',
-          ],
-        ],
-        'get' => '',
-        'expected' => [
-          'raw' => [
-            'hello' => 'whatever',
-            'world' => 'whatever',
-          ],
-        ],
+      'basic case, no altering' => [
+        'basic case, no altering',
+        $result,
+        '',
+        '',
+        $result,
       ],
-      [
-        'message' => 'remove non-exisitant',
-        'result' => [
-          'raw' => [
-            'hello' => 'whatever',
-            'world' => 'whatever',
-          ],
-        ],
-        'get' => 'key does not exist',
-        'expected' => [
-          'raw' => [
-            'hello' => 'whatever',
-            'world' => 'whatever',
-          ],
-        ],
+      'remove non-existent key' => [
+        'remove non-existent key',
+        $result,
+        'unknown',
+        '',
+        $result,
       ],
-      [
-        'message' => 'remove hello',
-        'result' => [
-          'raw' => [
-            'hello' => 'whatever',
-            'world' => 'whatever',
-          ],
-        ],
-        'get' => 'hello',
-        'expected' => [
+      'remove hello' => [
+        'remove hello',
+        $result,
+        'hello',
+        '',
+        [
           'raw' => [
             'world' => 'whatever',
           ],
         ],
       ],
-      [
-        'message' => 'remove hello and non-existant',
-        'result' => [
-          'raw' => [
-            'hello' => 'whatever',
-            'world' => 'whatever',
-          ],
-        ],
-        'get' => 'hello,some other key',
-        'expected' => [
+      'remove hello and non-existent key' => [
+        'remove hello and non-existent key',
+        $result,
+        'hello,unknown',
+        '',
+        [
           'raw' => [
             'world' => 'whatever',
           ],
         ],
       ],
-      [
-        'message' => 'remove everything',
-        'result' => [
+      'remove everything' => [
+        'remove everything',
+        $result,
+        'hello,world',
+        '',
+        ['raw' => []],
+      ],
+      'negate hello' => [
+        'negate hello',
+        $result,
+        'hello',
+        '1',
+        [
           'raw' => [
             'hello' => 'whatever',
+          ],
+        ],
+      ],
+      'negate world' => [
+        'negate world',
+        $result,
+        'world',
+        '1',
+        [
+          'raw' => [
             'world' => 'whatever',
           ],
         ],
-        'get' => 'hello,world',
-        'expected' => [
-          'raw' => [],
-        ],
+      ],
+      'negate multiple keys' => [
+        'negate multiple keys',
+        $result,
+        'hello,world',
+        '1',
+        $result,
       ],
     ];
   }
