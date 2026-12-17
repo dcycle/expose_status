@@ -18,7 +18,6 @@ class ExposeStatusPluginCollection implements ExposeStatusPluginInterface, Expos
   public function pluginManager() {
     // @phpstan:ignoreError
     return \Drupal::service('plugin.manager.expose_status');
-    // @codingStandardsIgnoreEnd
   }
 
   /**
