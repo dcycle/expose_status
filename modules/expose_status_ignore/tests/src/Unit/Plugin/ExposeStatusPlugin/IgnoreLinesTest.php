@@ -40,10 +40,7 @@ class IgnoreLinesTest extends TestCase {
       ->getMock();
 
     $output = $result;
-    $request = new Request(
-      query: ['ignore' => $get],
-    );
-
+    $request = new Request(['ignore' => $get]);
     $object->alterResult($request, $output);
 
     if ($output != $expected) {

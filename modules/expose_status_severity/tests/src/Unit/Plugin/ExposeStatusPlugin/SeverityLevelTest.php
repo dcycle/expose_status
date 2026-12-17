@@ -42,9 +42,7 @@ class SeverityLevelTest extends TestCase {
       ->getMock();
 
     $output = $response;
-    $request = new Request(
-      query: ['level' => $get],
-    );
+    $request = new Request(['level' => $get]);
 
     $object->alterResponse($request, $result, $output);
 
