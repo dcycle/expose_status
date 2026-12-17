@@ -22,9 +22,11 @@ class PrepUpdates extends ExposeStatusPluginBase {
    */
   public function prepare() {
     // @phpstan-ignore-next-line
-    print \Drupal::VERSION;
+    echo \Drupal::VERSION;
     // @phpstan-ignore-next-line
-    \Drupal::moduleHandler()->loadInclude('update', 'inc', 'update.compare');
+    if (\Drupal::moduleHandler()->loadInclude('update', 'inc', 'update.compare')) {
+      echo TRUE;
+    }
 
     // @phpstan-ignore-next-line
     if (\Drupal::moduleHandler()->moduleExists('update')) {
