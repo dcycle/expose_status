@@ -25,7 +25,7 @@ class IgnoreLinesTest extends TestCase {
     array $result,
     string $ignore,
     string $ignore_negate,
-    array $expected
+    array $expected,
   ): void {
     $object = $this->getMockBuilder(IgnoreLines::class)
       ->onlyMethods([])
@@ -34,8 +34,22 @@ class IgnoreLinesTest extends TestCase {
 
     // Mock the query parameter bag.
     $query = new class($ignore, $ignore_negate) {
+
+      /**
+       * Stores the mock query parameters.
+       *
+       * @var array
+       */
       private array $parameters;
 
+      /**
+       * Constructs the mock query parameter object.
+       *
+       * @param string $ignore
+       *   The ignore parameter.
+       * @param string $ignore_negate
+       *   The ignore negate parameter.
+       */
       public function __construct(string $ignore, string $ignore_negate) {
         $this->parameters = [
           'ignore' => $ignore,
@@ -43,18 +57,29 @@ class IgnoreLinesTest extends TestCase {
         ];
       }
 
+      /**
+       * Gets a query parameter.
+       */
       public function get(string $key, $default = NULL) {
         return $this->parameters[$key] ?? $default;
       }
+
     };
 
     // Create a Request with an explicitly declared query property.
     $request = new class($query) extends Request {
+
+      /**
+       * Mock query parameter object.
+       *
+       * @var object
+       */
       public $query;
 
       public function __construct($query) {
         $this->query = $query;
       }
+
     };
 
     $output = $result;
