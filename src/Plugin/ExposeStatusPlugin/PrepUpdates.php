@@ -24,10 +24,10 @@ class PrepUpdates extends ExposeStatusPluginBase implements ContainerFactoryPlug
    *
    * @var \Drupal\update\UpdateManagerInterface
    */
-  protected $updateManager;
+  protected UpdateManagerInterface $updateManager;
 
   /**
-   * Constructs a PrepUpdates plugin.
+   * Constructs a CustomUpdatePlugin object.
    */
   public function __construct(
     array $configuration,
@@ -60,13 +60,7 @@ class PrepUpdates extends ExposeStatusPluginBase implements ContainerFactoryPlug
    * {@inheritdoc}
    */
   public function prepare() {
-    // Refresh update information.
-    if (function_exists('update_get_available')) {
-      update_get_available(TRUE);
-    }
-    else {
-      $this->updateManager->getAvailable(TRUE);
-    }
+    return $this->updateManager->getAvailable();
   }
 
 }
