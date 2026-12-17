@@ -39,6 +39,8 @@ class IgnoreLines extends ExposeStatusPluginBase {
    * {@inheritdoc}
    */
   public function alterResult(Request $request, array &$result) {
+    var_dump(get_class($request));
+    var_dump(isset($request->query));
     $query = $request->query;
     $result_all = $result;
     $negate = $query->get('ignore_negate');

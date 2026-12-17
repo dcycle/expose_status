@@ -41,6 +41,12 @@ class IgnoreLinesTest extends TestCase {
 
     $output = $result;
     $request = new Request(['ignore' => $get]);
+
+    var_dump(get_class($request));
+    var_dump(isset($request->query));
+
+    echo $request->query->get('ignore');
+
     $object->alterResult($request, $output);
 
     if ($output != $expected) {
