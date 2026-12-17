@@ -6,7 +6,6 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 use Drupal\expose_status_ignore\Plugin\ExposeStatusPlugin\IgnoreLines;
-use Symfony\Component\HttpFoundation\InputBag;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
@@ -42,15 +41,10 @@ class IgnoreLinesTest extends TestCase {
 
     $output = $result;
 
-    $request = new Request();
-
-    $reflection = new \ReflectionClass(Request::class);
-    $property = $reflection->getProperty('query');
-    $property->setValue(
-      $request,
-      new InputBag([
-        'ignore' => $get,
-      ])
+    $request = Request::create(
+      '/',
+      'GET',
+      ['ignore' => $get]
     );
 
     $object->alterResult($request, $output);
