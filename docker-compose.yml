@@ -29,5 +29,5 @@ services:
 # See https://github.com/docker/compose/issues/3736.
 networks:
   default:
-    external:
-      name: expose_status_default
+    external: true
+    name: expose_status_default
