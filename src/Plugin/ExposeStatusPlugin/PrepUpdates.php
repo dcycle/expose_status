@@ -2,7 +2,7 @@
 
 namespace Drupal\expose_status\Plugin\ExposeStatusPlugin;
 
-use Drupal\Component\Plugin\ContainerFactoryPluginInterface;
+use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\expose_status\ExposeStatusPluginBase;
 use Drupal\update\UpdateManager;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -31,7 +31,7 @@ class PrepUpdates extends ExposeStatusPluginBase implements ContainerFactoryPlug
    * Constructs a PrepUpdates plugin.
    *
    * @param array $configuration
-   *   A configuration array containing information about the plugin instance.
+   *   Plugin configuration.
    * @param string $plugin_id
    *   The plugin ID.
    * @param mixed $plugin_definition
@@ -58,7 +58,7 @@ class PrepUpdates extends ExposeStatusPluginBase implements ContainerFactoryPlug
     $plugin_id,
     $plugin_definition,
   ): static {
-    return new static(
+    return new self(
       $configuration,
       $plugin_id,
       $plugin_definition,
