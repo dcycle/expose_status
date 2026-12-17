@@ -33,7 +33,7 @@ class PrepUpdates extends ExposeStatusPluginBase implements ContainerFactoryPlug
     array $configuration,
     $plugin_id,
     $plugin_definition,
-    UpdateManagerInterface $update_manager
+    UpdateManagerInterface $update_manager,
   ) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
     $this->updateManager = $update_manager;
@@ -46,7 +46,7 @@ class PrepUpdates extends ExposeStatusPluginBase implements ContainerFactoryPlug
     ContainerInterface $container,
     array $configuration,
     $plugin_id,
-    $plugin_definition
+    $plugin_definition,
   ) {
     return new self(
       $configuration,
