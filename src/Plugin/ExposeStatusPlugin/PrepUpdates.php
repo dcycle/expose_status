@@ -47,7 +47,7 @@ class PrepUpdates extends ExposeStatusPluginBase implements ContainerFactoryPlug
     array $configuration,
     $plugin_id,
     $plugin_definition,
-  ) {
+  ): static {
     return new self(
       $configuration,
       $plugin_id,
@@ -62,6 +62,9 @@ class PrepUpdates extends ExposeStatusPluginBase implements ContainerFactoryPlug
   public function prepare() {
     // Refresh update information.
     if (function_exists('update_get_available')) {
+      update_get_available(TRUE);
+    }
+    else {
       $this->updateManager->getAvailable(TRUE);
     }
   }
