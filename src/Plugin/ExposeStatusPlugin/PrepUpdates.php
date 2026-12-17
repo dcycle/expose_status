@@ -14,32 +14,10 @@ use Drupal\expose_status\ExposeStatusPluginBase;
  *   id = "expose_status_plugin_update_info",
  *   description = @Translation("Prepares the system by making sure update info is up-to-date."),
  *   weight = 100,
- *   examples = {
- *   },
+ *   examples = {},
  * )
  */
 class PrepUpdates extends ExposeStatusPluginBase implements ContainerFactoryPluginInterface {
-
-  /**
-   * The plugin configuration.
-   *
-   * @var array
-   */
-  protected $configuration;
-
-  /**
-   * The plugin ID.
-   *
-   * @var string
-   */
-  protected $pluginId;
-
-  /**
-   * The plugin definition.
-   *
-   * @var mixed
-   */
-  protected $pluginDefinition;
 
   /**
    * The update manager.
@@ -51,18 +29,26 @@ class PrepUpdates extends ExposeStatusPluginBase implements ContainerFactoryPlug
   /**
    * Constructs a PrepUpdates plugin.
    */
-  public function __construct(array $configuration, $plugin_id, $plugin_definition, UpdateManagerInterface $update_manager) {
-    $this->configuration = $configuration;
-    $this->pluginId = $plugin_id;
-    $this->pluginDefinition = $plugin_definition;
+  public function __construct(
+    array $configuration,
+    $plugin_id,
+    $plugin_definition,
+    UpdateManagerInterface $update_manager
+  ) {
+    parent::__construct($configuration, $plugin_id, $plugin_definition);
     $this->updateManager = $update_manager;
   }
 
   /**
    * {@inheritdoc}
    */
-  public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
-    return new static(
+  public static function create(
+    ContainerInterface $container,
+    array $configuration,
+    $plugin_id,
+    $plugin_definition
+  ) {
+    return new self(
       $configuration,
       $plugin_id,
       $plugin_definition,
@@ -74,8 +60,7 @@ class PrepUpdates extends ExposeStatusPluginBase implements ContainerFactoryPlug
    * {@inheritdoc}
    */
   public function prepare() {
-    // This makes the update info up-to-date so that if you update a module,
-    // that fact will be reflected immediately.
+    // Refresh update information.
     if (function_exists('update_get_available')) {
       $this->updateManager->getAvailable(TRUE);
     }
