@@ -23,9 +23,9 @@ class PrepUpdates extends ExposeStatusPluginBase implements ContainerFactoryPlug
   /**
    * The update manager service.
    *
-   * @var \Drupal\update\UpdateManagerInterface
+   * @var \Drupal\update\UpdateManager
    */
-  protected UpdateManagerInterface $updateManager;
+  protected UpdateManager $updateManager;
 
   /**
    * Constructs a PrepUpdates plugin.
