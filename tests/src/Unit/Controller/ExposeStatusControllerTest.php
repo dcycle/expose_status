@@ -52,16 +52,18 @@ class ExposeStatusControllerTest extends TestCase {
     // @codingStandardsIgnoreStart
     $object->method('exposeStatusService')
       ->willReturn(new class($system_token) extends ExposeStatus {
+
         /**
-         * The mock plugin definitions.
+         * The mock token.
          *
          * @var string
          */
-        private array $token;
+        private string $token;
 
-        public function __construct($token) {
+        public function __construct(string $token) {
           $this->token = $token;
         }
+
         public function token(bool $obfuscate = FALSE, bool $reset = FALSE) : string {
           return $this->token;
         }

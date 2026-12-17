@@ -42,23 +42,11 @@ class SeverityLevelTest extends TestCase {
       ->getMock();
 
     $output = $response;
-    // @codingStandardsIgnoreStart
-    $object->alterResponse(new class($get) extends Request {
-      public function __construct($get) {
-        $this->query = new class($get) {
-          public function __construct($get) {
-            $this->get = $get;
-          }
-          public function get($x) : string {
-            if ($x == 'level') {
-              return $this->get;
-            }
-            return '';
-          }
-        };
-      }
-    }, $result, $output);
-    // @codingStandardsIgnoreEnd
+    $request = new Request(
+      query: ['level' => $get],
+    );
+
+    $object->alterResponse($request, $result, $output);
 
     if ($output != $expected) {
       print_r([
