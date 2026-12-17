@@ -4,3 +4,5 @@ type: module
 description: Expose a Drupal site's status report via JSON.
 core_version_requirement: ^11.4 || ^12
 php: '8.x'
+dependencies:
+  - drupal:update
