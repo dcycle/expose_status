@@ -4,7 +4,7 @@ namespace Drupal\expose_status\Plugin\ExposeStatusPlugin;
 
 use Drupal\Component\Plugin\ContainerFactoryPluginInterface;
 use Drupal\expose_status\ExposeStatusPluginBase;
-use Drupal\update\UpdateManagerInterface;
+use Drupal\update\UpdateManager;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
@@ -36,14 +36,14 @@ class PrepUpdates extends ExposeStatusPluginBase implements ContainerFactoryPlug
    *   The plugin ID.
    * @param mixed $plugin_definition
    *   The plugin definition.
-   * @param \Drupal\update\UpdateManagerInterface $update_manager
+   * @param \Drupal\update\UpdateManager $update_manager
    *   The update manager service.
    */
   public function __construct(
     array $configuration,
     $plugin_id,
     $plugin_definition,
-    UpdateManagerInterface $update_manager,
+    UpdateManager $update_manager,
   ) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
     $this->updateManager = $update_manager;
