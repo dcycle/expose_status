@@ -2,8 +2,10 @@
 
 namespace Drupal\Tests\expose_status_ignore\Unit\Plugin\ExposeStatusPlugin;
 
-use Drupal\expose_status_ignore\Plugin\ExposeStatusPlugin\IgnoreLines;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\expose_status_ignore\Plugin\ExposeStatusPlugin\IgnoreLines;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
@@ -11,6 +13,7 @@ use Symfony\Component\HttpFoundation\Request;
  *
  * @group expose_status
  */
+#[Group('expose_status')]
 class IgnoreLinesTest extends TestCase {
 
   /**
@@ -27,6 +30,7 @@ class IgnoreLinesTest extends TestCase {
    *
    * @dataProvider providerAlterResult
    */
+  #[DataProvider('providerAlterResult')]
   public function testAlterResult(
     string $message,
     array $result,
