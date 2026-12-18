@@ -1,4 +1,4 @@
-[![CircleCI](https://circleci.com/gh/dcycle/expose_status.svg?style=svg)](https://circleci.com/gh/dcycle/expose_status)
+[![GitHub Actions](https://github.com/dcycle/expose_status/actions/workflows/config.yml/badge.svg)](../../actions/workflows/config.yml)
 
 Expose status report
 =====
@@ -68,7 +68,7 @@ Local development
 
 If you install Docker on your computer:
 
-* you can set up a complete local development workspace by downloading this codebase and running `./scripts/deploy.sh`. To test with Drupal 9, use `./scripts/deploy.sh 11`. You do not need a separate Drupal instance. `./scripts/uli.sh` will provide you with a login link to your environment.
+* you can set up a complete local development workspace by downloading this codebase and running `./scripts/deploy.sh`. To test with Drupal 11, use `./scripts/deploy.sh 11`. You do not need a separate Drupal instance. `./scripts/uli.sh` will provide you with a login link to your environment.
 * you can destroy your local environment by running `./scripts/destroy.sh`.
 * you can run all tests by running `./scripts/ci.sh`; please make sure all tests before submitting a patch.
 

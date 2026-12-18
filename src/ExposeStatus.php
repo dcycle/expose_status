@@ -139,7 +139,7 @@ class ExposeStatus implements ExposeStatusInterface {
     // See https://blog.dcycle.com/blog/2018-01-24.
     $system_manager = $this->systemManager;
     // @codingStandardsIgnoreStart
-    $this->renderer->executeInRenderContext(new RenderContext(), function () use (&$return, $system_manager) {
+    $this->renderer->executeInRenderContext(new RenderContext(), function () use (&$return, $system_manager): void {
       $return = $system_manager->listRequirements();
     });
     // @codingStandardsIgnoreEnd

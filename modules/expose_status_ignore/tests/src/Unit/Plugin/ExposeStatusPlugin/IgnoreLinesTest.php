@@ -2,72 +2,117 @@
 
 namespace Drupal\Tests\expose_status_ignore\Unit\Plugin\ExposeStatusPlugin;
 
-use Drupal\expose_status_ignore\Plugin\ExposeStatusPlugin\IgnoreLines;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\expose_status_ignore\Plugin\ExposeStatusPlugin\IgnoreLines;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
- * Test IgnoreLines.
+ * Tests IgnoreLines.
  *
  * @group expose_status
  */
+#[Group('expose_status')]
 class IgnoreLinesTest extends TestCase {
 
   /**
-   * Test for alterResult().
+   * Tests alterResult().
    *
    * @param string $message
    *   The test message.
    * @param array $result
-   *   The mock value of result to be altered.
+   *   The mock result.
    * @param string $get
-   *   The mock value of the "ignore" $_GET parameter.
+   *   The ignore query parameter.
    * @param array $expected
-   *   The expected altered version of $result.
+   *   The expected result.
    *
-   * @cover ::alterResult
    * @dataProvider providerAlterResult
    */
-  public function testAlterResult(string $message, array $result, string $get, array $expected) {
+  #[DataProvider('providerAlterResult')]
+  public function testAlterResult(
+    string $message,
+    array $result,
+    string $get,
+    array $expected,
+  ): void {
     $object = $this->getMockBuilder(IgnoreLines::class)
-      // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods(NULL)
+      ->onlyMethods([])
       ->disableOriginalConstructor()
       ->getMock();
 
-    $output = $result;
-    // @codingStandardsIgnoreStart
-    $object->alterResult(new class($get) extends Request {
-      public function __construct($get) {
-        $this->query = new class($get) {
-          public function __construct($get) {
-            $this->get = $get;
-          }
-          public function get($x) : string {
-            if ($x == 'ignore') {
-              return $this->get;
-            }
-            return '';
-          }
-        };
+    // Create a mock query parameter object.
+    $query = new class($get) {
+
+      /**
+       * The query parameters.
+       *
+       * @var array
+       */
+      private array $parameters;
+
+      /**
+       * Constructs the query parameter object.
+       *
+       * @param string $get
+       *   The ignore parameter.
+       */
+      public function __construct(string $get) {
+        $this->parameters = [
+          'ignore' => $get,
+          'ignore_negate' => '',
+        ];
       }
-    }, $output);
-    // @codingStandardsIgnoreEnd
 
-    if ($output != $expected) {
-      print_r([
-        'output' => $output,
-        'expected' => $expected,
-      ]);
-    }
+      /**
+       * Gets a query parameter.
+       *
+       * @param string $key
+       *   The parameter name.
+       *
+       * @return string
+       *   The parameter value.
+       */
+      public function get(string $key): string {
+        return $this->parameters[$key] ?? '';
+      }
 
-    $this->assertTrue($output == $expected, $message);
+    };
+
+    // Create a request with an explicitly declared query property.
+    $request = new class($query) extends Request {
+
+      /**
+       * Mock query parameter object.
+       *
+       * @var object
+       */
+      public $query;
+
+      /**
+       * Constructs the request.
+       *
+       * @param object $query
+       *   The mock query parameter object.
+       */
+      public function __construct($query) {
+        $this->query = $query;
+      }
+
+    };
+
+    $output = $result;
+
+    $object->alterResult($request, $output);
+
+    $this->assertEquals($expected, $output, $message);
   }
 
   /**
    * Provider for testAlterResult().
    */
-  public function providerAlterResult() {
+  public static function providerAlterResult(): array {
     return [
       [
         'message' => 'basic case, no altering',

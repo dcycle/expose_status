@@ -2,8 +2,9 @@
 
 namespace Drupal\Tests\expose_status\Unit\Utilities;
 
-use Drupal\expose_status\Utilities\Mockables;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\expose_status\Utilities\Mockables;
 
 // @codingStandardsIgnoreStart
 class DummyMockablesObject {
@@ -17,6 +18,7 @@ class DummyMockablesObject {
  *
  * @group expose_status
  */
+#[Group('expose_status')]
 class MockablesTest extends TestCase {
 
   /**

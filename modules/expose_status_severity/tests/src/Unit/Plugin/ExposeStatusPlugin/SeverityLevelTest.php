@@ -2,19 +2,22 @@
 
 namespace Drupal\Tests\expose_status_severity\Unit\Plugin\ExposeStatusPlugin;
 
-use Drupal\expose_status_severity\Plugin\ExposeStatusPlugin\SeverityLevel;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\expose_status_severity\Plugin\ExposeStatusPlugin\SeverityLevel;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
- * Test SeverityLevel.
+ * Tests SeverityLevel.
  *
  * @group expose_status
  */
+#[Group('expose_status')]
 class SeverityLevelTest extends TestCase {
 
   /**
-   * Test for alterResponse().
+   * Tests alterResponse().
    *
    * @param string $message
    *   The test message.
@@ -23,54 +26,96 @@ class SeverityLevelTest extends TestCase {
    * @param array $response
    *   The mock value of response to be altered.
    * @param string $get
-   *   The mock value of the "level" $_GET parameter.
+   *   The mock value of the "level" GET parameter.
    * @param array $expected
-   *   The expected altered version of $result.
+   *   The expected altered response.
    *
-   * @cover ::alterResponse
    * @dataProvider providerAlterResponse
    */
-  public function testAlterResponse(string $message, array $result, array $response, string $get, array $expected) {
+  #[DataProvider('providerAlterResponse')]
+  public function testAlterResponse(
+    string $message,
+    array $result,
+    array $response,
+    string $get,
+    array $expected,
+  ): void {
     $object = $this->getMockBuilder(SeverityLevel::class)
-      // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods(NULL)
+      ->onlyMethods([])
       ->disableOriginalConstructor()
       ->getMock();
 
-    $output = $response;
-    // @codingStandardsIgnoreStart
-    $object->alterResponse(new class($get) extends Request {
-      public function __construct($get) {
-        $this->query = new class($get) {
-          public function __construct($get) {
-            $this->get = $get;
-          }
-          public function get($x) : string {
-            if ($x == 'level') {
-              return $this->get;
-            }
-            return '';
-          }
-        };
+    // Create a mock query parameter object.
+    $query = new class($get) {
+
+      /**
+       * The query parameters.
+       *
+       * @var array
+       */
+      private array $parameters;
+
+      /**
+       * Constructs the query parameter object.
+       *
+       * @param string $get
+       *   The level parameter.
+       */
+      public function __construct(string $get) {
+        $this->parameters = [
+          'level' => $get,
+          'only_above_level' => '',
+        ];
       }
-    }, $result, $output);
-    // @codingStandardsIgnoreEnd
 
-    if ($output != $expected) {
-      print_r([
-        'message' => $message,
-        'output' => $output,
-        'expected' => $expected,
-      ]);
-    }
+      /**
+       * Gets a query parameter.
+       *
+       * @param string $key
+       *   The parameter name.
+       *
+       * @return string
+       *   The parameter value.
+       */
+      public function get(string $key): string {
+        return $this->parameters[$key] ?? '';
+      }
 
-    $this->assertTrue($output == $expected, $message);
+    };
+
+    // Create a request with an explicitly declared query property.
+    $request = new class($query) extends Request {
+
+      /**
+       * Mock query parameter object.
+       *
+       * @var object
+       */
+      public $query;
+
+      /**
+       * Constructs the request.
+       *
+       * @param object $query
+       *   The mock query parameter object.
+       */
+      public function __construct($query) {
+        $this->query = $query;
+      }
+
+    };
+
+    $output = $response;
+
+    $object->alterResponse($request, $result, $output);
+
+    $this->assertEquals($expected, $output, $message);
   }
 
   /**
    * Provider for testAlterResponse().
    */
-  public function providerAlterResponse() {
+  public static function providerAlterResponse(): array {
     return [
       [
         'message' => 'basic case, no altering',
@@ -153,7 +198,7 @@ class SeverityLevelTest extends TestCase {
         ],
       ],
       [
-        'message' => 'fload',
+        'message' => 'float',
         'result' => [
           'raw' => [
             'hello' => [
@@ -173,7 +218,7 @@ class SeverityLevelTest extends TestCase {
         ],
       ],
       [
-        'message' => 'undecipherable get paramter',
+        'message' => 'undecipherable get parameter',
         'result' => [
           'raw' => [
             'hello' => [
