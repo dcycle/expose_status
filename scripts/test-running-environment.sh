@@ -37,5 +37,16 @@ curl "$URL/admin/reports/status/expose/$TOKEN" | grep '"status"'
 docker-compose exec -T drupal /bin/bash -c 'drush sset expose_status_token some-token'
 echo 'Make sure it is possible to uninstall the module'
 docker-compose exec -T drupal /bin/bash -c 'drush pmu -y expose_status'
+
+
 echo 'Once module is uninstalled, state variable should be deleted'
-docker-compose exec -T drupal /bin/bash -c 'drush sget expose_status_token' | grep -v some-token
+
+RESULT=$(docker-compose exec -T drupal /bin/bash -c \
+  'drush ev "var_export(\Drupal::state()->get(\"expose_status_token\", NULL));"')
+
+if [ "$RESULT" != "NULL" ]; then
+  echo "ERROR: State variable still exists! Value: $RESULT"
+  exit 1
+fi
+
+echo 'SUCCESS: State variable deleted.'

@@ -6,6 +6,7 @@ use Drupal\Core\Cache\CacheBackendInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Plugin\DefaultPluginManager;
 use Drupal\expose_status\Annotation\ExposeStatusPluginAnnotation;
+use Drupal\expose_status\Attribute\ExposeStatusPluginAttribute;
 
 /**
  * A plugin manager for ExposeStatusPlugin plugins.
@@ -62,7 +63,10 @@ class ExposeStatusPluginManager extends DefaultPluginManager {
     // The name of the annotation class that contains the plugin definition.
     $plugin_definition_annotation_name = ExposeStatusPluginAnnotation::class;
 
-    parent::__construct($subdir, $namespaces, $module_handler, $plugin_interface, $plugin_definition_annotation_name);
+    // The name of the attribute class that contains the plugin definition.
+    $plugin_definition_attribute_name = ExposeStatusPluginAttribute::class;
+
+    parent::__construct($subdir, $namespaces, $module_handler, $plugin_interface, $plugin_definition_attribute_name, $plugin_definition_annotation_name);
 
     // This sets the caching method for our plugin definitions. Plugin
     // definitions are discovered by examining the $subdir defined above, for
