@@ -41,12 +41,15 @@ class ExposeStatusPluginCollectionTest extends TestCase {
     // @codingStandardsIgnoreStart
     $object->method('pluginManager')
       ->willReturn(new class($input) {
+        private $input;
+
         public function __construct($input) {
           $this->input = $input;
         }
         public function getDefinitions() {
           return $this->input;
         }
+
       });
 
     $output = $object->pluginDefinitions();
