@@ -2,8 +2,9 @@
 
 namespace Drupal\Tests\expose_status_details\Unit\Plugin\ExposeStatusPlugin;
 
-use Drupal\expose_status_details\Plugin\ExposeStatusPlugin\Details;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\expose_status_details\Plugin\ExposeStatusPlugin\Details;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
@@ -11,6 +12,7 @@ use Symfony\Component\HttpFoundation\Request;
  *
  * @group expose_status
  */
+#[Group('expose_status')]
 class DetailsTest extends TestCase {
 
   /**
@@ -20,8 +22,8 @@ class DetailsTest extends TestCase {
    */
   public function testAlterResponse() {
     $object = $this->getMockBuilder(Details::class)
-      // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods(NULL)
+      // [] no methods are mocked; otherwise list the methods here.
+      ->onlyMethods([])
       ->disableOriginalConstructor()
       ->getMock();
 
