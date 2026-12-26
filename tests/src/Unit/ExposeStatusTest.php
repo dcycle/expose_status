@@ -27,4 +27,36 @@ class ExposeStatusTest extends TestCase {
     $this->assertTrue(is_object($object));
   }
 
+  /**
+   * Test that enum severities are not reported as "ok".
+   */
+  public function testEnumSeverities() {
+    $object = $this->getMockBuilder(ExposeStatus::class)
+      ->onlyMethods([])
+      ->disableOriginalConstructor()
+      ->getMock();
+
+    $raw = $object->normalizeSeverities([
+      'none' => [],
+      'int' => ['severity' => 0],
+      'enum' => ['severity' => DummySeverity::Error],
+    ]);
+
+    $this->assertSame([
+      'none' => [],
+      'int' => ['severity' => 0],
+      'enum' => ['severity' => 2],
+    ], $raw);
+    $this->assertSame('issues found; please check', $object->rawDataToStatus($raw));
+  }
+
+}
+
+/**
+ * Stand-in for Drupal's RequirementSeverity enum.
+ */
+enum DummySeverity: int {
+
+  case Error = 2;
+
 }

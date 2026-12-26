@@ -144,7 +144,29 @@ class ExposeStatus implements ExposeStatusInterface {
     });
     // @codingStandardsIgnoreEnd
 
-    return $return;
+    return $this->normalizeSeverities($return);
+  }
+
+  /**
+   * Convert enum severities to integers.
+   *
+   * As of Drupal 11.2, severities can be RequirementSeverity enums, and
+   * comparing an enum to an integer is always FALSE in PHP, which would result
+   * in warnings and errors being reported as "ok".
+   *
+   * @param array $raw
+   *   Requirements, whose severities can be integers or enums.
+   *
+   * @return array
+   *   The same requirements, with integer severities.
+   */
+  public function normalizeSeverities(array $raw) : array {
+    foreach ($raw as $key => $line) {
+      if (isset($line['severity']) && $line['severity'] instanceof \BackedEnum) {
+        $raw[$key]['severity'] = $line['severity']->value;
+      }
+    }
+    return $raw;
   }
 
   /**

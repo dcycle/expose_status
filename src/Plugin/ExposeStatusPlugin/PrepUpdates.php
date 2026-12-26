@@ -2,7 +2,6 @@
 
 namespace Drupal\expose_status\Plugin\ExposeStatusPlugin;
 
-use Drupal\update\UpdateManagerInterface;
 use Drupal\expose_status\ExposeStatusPluginBase;
 
 /**
@@ -21,13 +20,13 @@ class PrepUpdates extends ExposeStatusPluginBase {
    * {@inheritdoc}
    */
   public function prepare() {
-    // @phpstan-ignore-next-line
-    if (\Drupal::moduleHandler()->loadInclude('update', 'inc', 'update.compare')) {
+    if (function_exists('update_get_available')) {
+      // This makes the update info up-to-date so that if you update a module,
+      // that fact will be reflected immediately. This function is deprecated,
+      // but its replacement, UpdateManagerInterface::getAvailable(), does not
+      // exist before Drupal 11.5.
       // @phpstan-ignore-next-line
-      if (\Drupal::moduleHandler()->moduleExists('update')) {
-        // @phpstan-ignore-next-line
-        \Drupal::service(UpdateManagerInterface::class)->getAvailable(TRUE);
-      }
+      update_get_available(TRUE);
     }
   }
 
