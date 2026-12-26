@@ -1,4 +1,4 @@
-[![CircleCI](https://circleci.com/gh/dcycle/expose_status.svg?style=svg)](https://circleci.com/gh/dcycle/expose_status)
+[![GitHub Actions](https://github.com/dcycle/expose_status/actions/workflows/config.yml/badge.svg)](../../actions/workflows/config.yml)
 
 Expose status report
 =====
@@ -82,10 +82,10 @@ Automated testing
 
 This module's main page is on [Drupal.org](http://drupal.org/project/expose_status); a mirror is kept on [GitHub](http://github.com/dcycle/expose_status).
 
-Unit tests are performed on Drupal.org's infrastructure and in GitHub using CircleCI. Linting is performed on GitHub using CircleCI and Drupal.org. For details please see  [Start unit testing your Drupal and other PHP code today, October 16, 2019, Dcycle Blog](https://blog.dcycle.com/blog/2019-10-16/unit-testing/).
+Unit tests are performed on Drupal.org's infrastructure and in GitHub using github workflow. Linting is performed on GitHub using github workflow and Drupal.org. For details please see  [Start unit testing your Drupal and other PHP code today, October 16, 2019, Dcycle Blog](https://blog.dcycle.com/blog/2019-10-16/unit-testing/).
 
 * [Test results on Drupal.org's testing infrastructure](https://www.drupal.org/node/3098822/qa)
-* [Test results on CircleCI](https://circleci.com/gh/dcycle/expose_status)
+* [Test results on CircleCI](../../actions/workflows/config.yml)
 
 To run automated tests locally, install Docker and type:
 

@@ -2,14 +2,16 @@
 
 namespace Drupal\Tests\expose_status\Unit;
 
-use Drupal\expose_status\ExposeStatus;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\expose_status\ExposeStatus;
 
 /**
  * Test ExposeStatus.
  *
  * @group expose_status
  */
+#[Group('expose_status')]
 class ExposeStatusTest extends TestCase {
 
   /**
@@ -17,8 +19,8 @@ class ExposeStatusTest extends TestCase {
    */
   public function testSmoke() {
     $object = $this->getMockBuilder(ExposeStatus::class)
-      // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods(NULL)
+      // [] no methods are mocked; otherwise list the methods here.
+      ->onlyMethods([])
       ->disableOriginalConstructor()
       ->getMock();
 

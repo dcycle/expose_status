@@ -9,6 +9,10 @@ namespace Drupal\Component\Annotation {
   class Plugin {}
 }
 
+namespace Drupal\Component\Plugin\Attribute {
+  class Plugin {}
+}
+
 namespace Drupal\Component\Plugin {
   class PluginBase {}
 }

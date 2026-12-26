@@ -2,14 +2,17 @@
 
 namespace Drupal\Tests\expose_status\Unit;
 
-use Drupal\expose_status\ExposeStatusPluginCollection;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\expose_status\ExposeStatusPluginCollection;
 
 /**
  * Test ExposeStatusPluginCollection.
  *
  * @group expose_status
  */
+#[Group('expose_status')]
 class ExposeStatusPluginCollectionTest extends TestCase {
 
   /**
@@ -25,10 +28,11 @@ class ExposeStatusPluginCollectionTest extends TestCase {
    * @cover ::pluginDefinitions
    * @dataProvider providerPluginDefinitions
    */
+  #[DataProvider('providerPluginDefinitions')]
   public function testPluginDefinitions(string $message, array $input, array $expected) {
     $object = $this->getMockBuilder(ExposeStatusPluginCollection::class)
-      // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods([
+      // [] no methods are mocked; otherwise list the methods here.
+      ->onlyMethods([
         'pluginManager',
       ])
       ->disableOriginalConstructor()
@@ -37,12 +41,15 @@ class ExposeStatusPluginCollectionTest extends TestCase {
     // @codingStandardsIgnoreStart
     $object->method('pluginManager')
       ->willReturn(new class($input) {
+        private $input;
+
         public function __construct($input) {
           $this->input = $input;
         }
         public function getDefinitions() {
           return $this->input;
         }
+
       });
 
     $output = $object->pluginDefinitions();
@@ -62,7 +69,7 @@ class ExposeStatusPluginCollectionTest extends TestCase {
   /**
    * Provider for testPluginDefinitions().
    */
-  public function providerPluginDefinitions() {
+  public static function providerPluginDefinitions() {
     return [
       [
         'message' => 'Already sorted',
@@ -118,10 +125,11 @@ class ExposeStatusPluginCollectionTest extends TestCase {
    * @cover ::plugins
    * @dataProvider providerPlugins
    */
+  #[DataProvider('providerPlugins')]
   public function testPlugins(string $message, array $input, array $expected) {
     $object = $this->getMockBuilder(ExposeStatusPluginCollection::class)
       // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods([
+      ->onlyMethods([
         'pluginDefinitions',
         'pluginManager',
       ])
@@ -162,7 +170,7 @@ class ExposeStatusPluginCollectionTest extends TestCase {
   /**
    * Provider for testPlugins().
    */
-  public function providerPlugins() {
+  public static function providerPlugins() {
     return [
       [
         'message' => 'Plugins exist',

@@ -2,10 +2,12 @@
 
 namespace Drupal\Tests\expose_status\Unit\Controller;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\TestCase;
 use Drupal\Core\Cache\CacheableJsonResponse;
 use Drupal\expose_status\Controller\ExposeStatusController;
 use Drupal\expose_status\ExposeStatus;
-use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
@@ -13,6 +15,7 @@ use Symfony\Component\HttpFoundation\Request;
  *
  * @group expose_status
  */
+#[Group('expose_status')]
 class ExposeStatusControllerTest extends TestCase {
 
   /**
@@ -30,10 +33,11 @@ class ExposeStatusControllerTest extends TestCase {
    * @cover ::access
    * @dataProvider providerAccess
    */
+  #[DataProvider('providerAccess')]
   public function testAccess(string $message, string $user_token, string $system_token, $expected) {
     $object = $this->getMockBuilder(ExposeStatusController::class)
-      // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods([
+      // [] no methods are mocked; otherwise list the methods here.
+      ->onlyMethods([
         'accessAllowed',
         'accessForbidden',
         'exposeStatusService',
@@ -48,12 +52,22 @@ class ExposeStatusControllerTest extends TestCase {
     // @codingStandardsIgnoreStart
     $object->method('exposeStatusService')
       ->willReturn(new class($system_token) extends ExposeStatus {
-        public function __construct($token) {
+
+        /**
+         * The mock token.
+         *
+         * @var string
+         */
+        private string $token;
+
+        public function __construct(string $token) {
           $this->token = $token;
         }
+
         public function token(bool $obfuscate = FALSE, bool $reset = FALSE) : string {
           return $this->token;
         }
+
       });
 
     $output = $object->access($user_token);
@@ -73,7 +87,7 @@ class ExposeStatusControllerTest extends TestCase {
   /**
    * Provider for testAccess().
    */
-  public function providerAccess() {
+  public static function providerAccess() {
     return [
       [
         'message' => 'Wrong token',
@@ -103,8 +117,8 @@ class ExposeStatusControllerTest extends TestCase {
    */
   public function testGet() {
     $object = $this->getMockBuilder(ExposeStatusController::class)
-      // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods([
+      // [] no methods are mocked; otherwise list the methods here.
+      ->onlyMethods([
         'cacheableResponse',
         'exposeStatusService',
       ])
@@ -124,16 +138,26 @@ class ExposeStatusControllerTest extends TestCase {
       });
 
     $object->method('cacheableResponse')
-      ->will($this->returnCallback(function ($result) {
+      ->willReturnCallback(function ($result) {
         return new class($result) extends CacheableJsonResponse {
+
+          /**
+           * The mock response result.
+           *
+           * @var mixed
+           */
+          private $result;
+
           public function __construct($result) {
             $this->result = $result;
           }
+
           public function result() {
             return $this->result;
           }
+
         };
-      }));
+      });
 
     $message = 'Valid token';
     $expected = [
